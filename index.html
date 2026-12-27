@@ -272,6 +272,49 @@ kbd{display:inline-block;padding:1px 6px;border-radius:5px;border:1px solid var(
 .toast.show{display:flex}
 
 .footer-note{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* ====== MC-SIMULATIONSMODUS (TAB 2) ====== */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:11px;margin-bottom:14px}
+.exam-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:all .15s}
+.exam-card:hover{border-color:var(--primary);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.exam-card.is-mix{background:linear-gradient(145deg,var(--primary-soft),var(--purple-soft));border-color:rgba(37,99,235,.32)}
+.exam-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exam-card-title{font-size:17px;font-weight:900}
+.exam-card-meta{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+.exam-resume-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,var(--amber-soft),var(--primary-soft));border:1.5px solid rgba(217,119,6,.42);margin-bottom:14px}
+.exam-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:12px}
+.exam-timer{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:900;padding:5px 11px;border-radius:9px;background:var(--surface2);border:1px solid var(--border2);display:inline-flex;align-items:center;gap:6px}
+.exam-timer.warn{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+
+.exam-nav-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:12px}
+.exam-nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;margin-top:9px}
+.exam-num{height:32px;border-radius:8px;border:1.5px solid var(--border2);background:var(--surface2);font-size:12px;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;position:relative;transition:all .12s}
+.exam-num:hover{border-color:var(--primary);color:var(--primary)}
+.exam-num.is-ans{background:var(--primary-soft);border-color:rgba(37,99,235,.45);color:var(--primary)}
+.exam-num.is-cur{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 0 2px var(--primary-soft)}
+.exam-num.is-flag{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.exam-num.is-flag::after{content:"";position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.exam-num.is-peek::before{content:"";position:absolute;bottom:2px;left:2px;width:6px;height:6px;border-radius:50%;background:var(--purple)}
+
+/* Neutral exam selection styles (NO green/red spoiler!) */
+.mc-opt-btn.is-exam-sel{border-color:var(--primary);background:var(--primary-soft);color:var(--text);box-shadow:0 0 0 2px var(--primary-soft)}
+.mc-opt-btn.is-exam-sel .mc-opt-key{background:var(--primary);border-color:var(--primary);color:#fff}
+.kp-btn.sel-exam-plus{background:var(--primary);border-color:var(--primary);color:#fff}
+.kp-btn.sel-exam-minus{background:#475569;border-color:#475569;color:#fff}
+[data-theme="dark"] .kp-btn.sel-exam-minus{background:#64748b;border-color:#64748b;color:#fff}
+
+.exam-peek-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border2)}
+.exam-score-hero{text-align:center;padding:18px 12px 14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.exam-score-big{font-size:36px;font-weight:900;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.exam-blk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:12px 0 16px}
+.exam-blk-box{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
+.exam-hist-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:7px;font-size:12.8px}
+.exam-rev-item{background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--border2);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.exam-rev-item.rev-ok{border-left-color:var(--green)}
+.exam-rev-item.rev-half{border-left-color:var(--amber)}
+.exam-rev-item.rev-bad{border-left-color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -298,7 +341,8 @@ kbd{display:inline-block;padding:1px 6px;border-radius:5px;border:1px solid var(
 
   <!-- TABS -->
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="quiz">🎯 Quiz-Modus (A+ / A- / Kprim)</button>
+    <button class="tab-btn active" data-tab="quiz">🎯 Quiz-Modus</button>
+    <button class="tab-btn" data-tab="exam">📝 MC-Simulation (22–26)</button>
     <button class="tab-btn" data-tab="vls">📋 Alle VLs (167)</button>
     <button class="tab-btn" data-tab="focus">🔥 VL-Hotspots (167)</button>
     <button class="tab-btn" data-tab="list">📚 Alle Altfragen (348)</button>
@@ -365,6 +409,12 @@ kbd{display:inline-block;padding:1px 6px;border-radius:5px;border:1px solid var(
 
     <!-- Main Quiz Card -->
     <div class="quiz-shell" id="quizShell"></div>
+  </section>
+
+
+  <!-- TAB 2: MC-SIMULATIONSMODUS (2022–2026) -->
+  <section class="panel" id="tab-exam">
+    <div id="examRoot"></div>
   </section>
 
   <!-- TAB 2: ALLE VLs (LERNPLAN-ANSICHT MIT DIREKTEM BEANTWORTEN) -->
@@ -1863,10 +1913,818 @@ function getActiveTab(){
   return act ? act.dataset.tab : "quiz";
 }
 
+
+/* ============================================================================
+   MC-SIMULATIONSMODUS (2022–2026 + MIX) — KEINE SOFORTIGE AUFLÖSUNG!
+============================================================================ */
+const EXAM_STORAGE_KEY = "mc51_altfragen_exam_v1";
+const EXAM_YEARS = ["26", "25", "24", "23", "22"];
+
+function loadExamStore(){
+  try{
+    const raw = localStorage.getItem(EXAM_STORAGE_KEY);
+    if(!raw) return {active:null, history:[], prefs:{onlyMc:true, order:"random", timerMode:"stopwatch", mixCount:60}};
+    const p = JSON.parse(raw);
+    return {
+      active: p.active || null,
+      history: Array.isArray(p.history) ? p.history : [],
+      prefs: Object.assign({onlyMc:true, order:"random", timerMode:"stopwatch", mixCount:60}, p.prefs || {})
+    };
+  }catch(e){
+    return {active:null, history:[], prefs:{onlyMc:true, order:"random", timerMode:"stopwatch", mixCount:60}};
+  }
+}
+
+let examStore = loadExamStore();
+let examNavOpen = true;
+let examReviewFilter = "all";
+let examTickInterval = null;
+
+function saveExamStore(){
+  try{ localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(examStore)); }catch(e){}
+}
+
+function getExamPool(mode, onlyMc){
+  let arr = mode === "mix"
+    ? QUESTIONS.slice()
+    : QUESTIONS.filter(q => Array.isArray(q.yrs) && q.yrs.includes(mode));
+  if(onlyMc){
+    arr = arr.filter(q => Array.isArray(q.opts) && q.opts.length > 0);
+  }
+  return arr;
+}
+
+function formatDuration(sec){
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  const pad = n => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+}
+
+function isExamQuestionAnswered(ex, q){
+  const a = ex.answers[q.id];
+  if(a == null) return false;
+  if(Array.isArray(q.opts) && q.opts.length > 0){
+    if(q.t === "Kprim"){
+      return typeof a === "object" && Object.keys(a).length === q.opts.length;
+    }
+    return typeof a === "number";
+  }
+  return typeof a === "string" && a.trim().length > 0;
+}
+
+function scoreExamQuestion(ex, q){
+  const hasOpts = Array.isArray(q.opts) && q.opts.length > 0;
+  const ans = ex.answers[q.id];
+  if(!hasOpts){
+    const sg = ex.selfGrades && ex.selfGrades[q.id];
+    if(sg === 1) return {pts:1, max:1, state:"ok", detail:"Selbstbewertet: Richtig"};
+    if(sg === 0) return {pts:0, max:1, state:"bad", detail:"Selbstbewertet: Falsch"};
+    return {pts:0, max:1, state:"ungraded", detail:"Freitext — bitte selbst bewerten"};
+  }
+  if(q.t === "Kprim" && Array.isArray(q.corr)){
+    const total = q.opts.length;
+    const obj = (ans && typeof ans === "object") ? ans : {};
+    const answered = Object.keys(obj).length;
+    if(answered === 0) return {pts:0, max:1, state:"empty", right:0, total, detail:`0/${total} beantwortet`};
+    let right = 0;
+    for(let i = 0; i < total; i++){
+      if(obj[i] === q.corr[i]) right++;
+    }
+    const pts = right === total ? 1 : (right === total - 1 ? 0.5 : 0);
+    const st = pts === 1 ? "ok" : (pts === 0.5 ? "half" : "bad");
+    return {pts, max:1, state:st, right, total, detail:`${right}/${total} Aussagen richtig`};
+  }
+  if(typeof ans !== "number") return {pts:0, max:1, state:"empty", detail:"Nicht beantwortet"};
+  const ok = ans === q.corr;
+  return {pts:ok ? 1 : 0, max:1, state:ok ? "ok" : "bad", detail:ok ? "Richtig gewählt" : `Gewählt: ${LETTERS[ans]}, richtig: ${LETTERS[q.corr]}`};
+}
+
+function computeExamSummary(ex){
+  let pts = 0, maxPts = 0, okCnt = 0, halfCnt = 0, badCnt = 0, emptyCnt = 0, ungradedCnt = 0, peekCnt = 0;
+  const byBlk = {};
+  for(const bk of ["neuro","per","repro","pharma","ph"]){
+    byBlk[bk] = {pts:0, max:0, count:0};
+  }
+  for(const qid of ex.ids){
+    const q = Q_BY_ID.get(qid);
+    if(!q) continue;
+    const sc = scoreExamQuestion(ex, q);
+    pts += sc.pts;
+    maxPts += sc.max;
+    if(sc.state === "ok") okCnt++;
+    else if(sc.state === "half") halfCnt++;
+    else if(sc.state === "empty") emptyCnt++;
+    else if(sc.state === "ungraded") ungradedCnt++;
+    else badCnt++;
+    if(ex.peeked && ex.peeked[qid]) peekCnt++;
+    if(byBlk[q.b]){
+      byBlk[q.b].pts += sc.pts;
+      byBlk[q.b].max += sc.max;
+      byBlk[q.b].count++;
+    }
+  }
+  const pct = maxPts > 0 ? Math.round((pts / maxPts) * 1000) / 10 : 0;
+  return {pts, maxPts, pct, passed: pct >= 60, okCnt, halfCnt, badCnt, emptyCnt, ungradedCnt, peekCnt, byBlk};
+}
+
+function stopExamTimer(){
+  if(examTickInterval){
+    clearInterval(examTickInterval);
+    examTickInterval = null;
+  }
+}
+
+function startExamTimerIfNeeded(){
+  stopExamTimer();
+  const ex = examStore.active;
+  if(!ex || ex.done || ex.paused || ex.timerMode === "none") return;
+  if(getActiveTab() !== "exam") return;
+  examTickInterval = setInterval(() => {
+    const cur = examStore.active;
+    if(!cur || cur.done || cur.paused || getActiveTab() !== "exam"){
+      stopExamTimer();
+      return;
+    }
+    cur.elapsedSec = (cur.elapsedSec || 0) + 1;
+    if(cur.timerMode === "limit" && cur.limitSec > 0 && cur.elapsedSec >= cur.limitSec){
+      cur.elapsedSec = cur.limitSec;
+      finishExamSimulation(true);
+      return;
+    }
+    if(cur.elapsedSec % 5 === 0) saveExamStore();
+    const tEl = document.getElementById("examTimerDisplay");
+    if(tEl){
+      if(cur.timerMode === "limit"){
+        const rem = Math.max(0, cur.limitSec - cur.elapsedSec);
+        tEl.textContent = "⏳ " + formatDuration(rem);
+        tEl.classList.toggle("warn", rem <= 300);
+      } else {
+        tEl.textContent = "⏱️ " + formatDuration(cur.elapsedSec);
+      }
+    }
+  }, 1000);
+}
+
+function startExamSimulation(mode, customIds, customTitle){
+  const prefs = examStore.prefs;
+  let list = [];
+  if(Array.isArray(customIds) && customIds.length){
+    list = customIds.map(id => Q_BY_ID.get(id)).filter(Boolean);
+  } else {
+    list = getExamPool(mode, prefs.onlyMc);
+  }
+  if(!list.length){
+    showToast("Keine Fragen für diese Auswahl gefunden.");
+    return;
+  }
+  if(prefs.order === "random" || mode === "mix"){
+    list = list.slice();
+    for(let i = list.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    if(mode === "mix" && !customIds){
+      list = list.slice(0, Math.min(prefs.mixCount || 60, list.length));
+    }
+  } else {
+    list = list.slice().sort((a,b) => compareVlId(a.vlId, b.vlId) || a.id.localeCompare(b.id));
+  }
+
+  const ids = list.map(q => q.id);
+  const title = customTitle || (mode === "mix" ? `Probe-MC Mix (${ids.length} Fragen)` : `MC 20${mode} Simulation`);
+  const limitSec = prefs.timerMode === "limit" ? Math.round(ids.length * 90) : 0;
+
+  examStore.active = {
+    mode,
+    title,
+    onlyMc: !!prefs.onlyMc,
+    ids,
+    idx: 0,
+    answers: {},
+    flagged: {},
+    peeked: {},
+    selfGrades: {},
+    timerMode: prefs.timerMode,
+    limitSec,
+    elapsedSec: 0,
+    paused: false,
+    done: false,
+    startedAt: new Date().toISOString(),
+    finishedAt: null,
+    syncedToMain: false
+  };
+  examReviewFilter = "all";
+  saveExamStore();
+  renderExamTab();
+  startExamTimerIfNeeded();
+  window.scrollTo({top:0, behavior:"smooth"});
+  showToast(`📝 ${title} gestartet (${ids.length} Fragen) — Antworten bleiben bis zum Abschluss verborgen!`);
+}
+
+function finishExamSimulation(autoTimeout){
+  const ex = examStore.active;
+  if(!ex || ex.done) return;
+  stopExamTimer();
+  ex.done = true;
+  ex.paused = false;
+  ex.finishedAt = new Date().toISOString();
+  const sum = computeExamSummary(ex);
+  examStore.history.unshift({
+    title: ex.title,
+    mode: ex.mode,
+    date: ex.finishedAt,
+    pts: sum.pts,
+    maxPts: sum.maxPts,
+    pct: sum.pct,
+    passed: sum.passed,
+    elapsedSec: ex.elapsedSec || 0,
+    peekCnt: sum.peekCnt
+  });
+  if(examStore.history.length > 25) examStore.history = examStore.history.slice(0, 25);
+  saveExamStore();
+  renderExamTab();
+  window.scrollTo({top:0, behavior:"smooth"});
+  showToast(autoTimeout ? "⏰ Zeit abgelaufen — Prüfung wurde ausgewertet!" : `🏁 Prüfung ausgewertet: ${sum.pts.toFixed(1)} / ${sum.maxPts} Pkt. (${sum.pct}%)`);
+}
+
+function renderExamLobby(){
+  const prefs = examStore.prefs;
+  const ex = examStore.active;
+
+  let resumeHtml = "";
+  if(ex && !ex.done){
+    const ansCnt = ex.ids.filter(id => { const q = Q_BY_ID.get(id); return q && isExamQuestionAnswered(ex, q); }).length;
+    resumeHtml = `<div class="exam-resume-banner">
+      <div>
+        <div style="font-size:15px;font-weight:900">⏸️ Laufende Simulation pausiert: ${esc(ex.title)}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Stand: Frage ${ex.idx + 1} / ${ex.ids.length} · ${ansCnt} beantwortet · Zeit: ${formatDuration(ex.elapsedSec)}</div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="examResumeBtn">▶️ Simulation fortsetzen</button>
+        <button class="btn btn-amber" id="examFinishNowFromLobbyBtn">🏁 Direkt auswerten</button>
+        <button class="btn btn-sm" id="examDiscardBtn">🗑️ Verwerfen</button>
+      </div>
+    </div>`;
+  }
+
+  const yearCardsHtml = EXAM_YEARS.map(yr => {
+    const allYr = getExamPool(yr, false);
+    const mcYr = getExamPool(yr, true);
+    const activeCnt = prefs.onlyMc ? mcYr.length : allYr.length;
+    const kprimCnt = (prefs.onlyMc ? mcYr : allYr).filter(q => q.t === "Kprim").length;
+    const freeCnt = allYr.length - mcYr.length;
+    const estMin = Math.round(activeCnt * 1.5);
+    const lastRun = examStore.history.find(h => h.mode === yr);
+    const lastBadge = lastRun
+      ? `<span class="pill ${lastRun.passed?'pill-green':'pill-amber'}">Letzte: ${lastRun.pct}%</span>`
+      : `<span class="pill pill-muted">Noch offen</span>`;
+
+    return `<div class="exam-card">
+      <div class="exam-card-head">
+        <div class="exam-card-title">📄 MC 20${yr}</div>
+        ${lastBadge}
+      </div>
+      <div class="exam-card-meta">
+        <strong>${activeCnt} Fragen</strong> (${kprimCnt}× Kprim · ${activeCnt - kprimCnt}× A+/A-${!prefs.onlyMc && freeCnt ? ' inkl. ' + freeCnt + ' Freitext/LM' : ''})<br>
+        ${prefs.onlyMc && freeCnt ? `<span style="font-size:11.5px">+ ${freeCnt} Freitext/Notiz-Fragen (optional zuschaltbar)</span><br>` : ''}
+        <span>⏱️ Richtzeit: ~${estMin} Min. (1,5 Min./Frage)</span>
+      </div>
+      <div style="margin-top:auto;padding-top:4px">
+        <button class="btn btn-primary" style="width:100%" data-exam-start="${yr}">🚀 MC 20${yr} starten (${activeCnt})</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  const mixPool = getExamPool("mix", prefs.onlyMc);
+  const mixN = Math.min(prefs.mixCount || 60, mixPool.length);
+  const mixCardHtml = `<div class="exam-card is-mix">
+    <div class="exam-card-head">
+      <div class="exam-card-title">🎲 Probe-MC Mix</div>
+      <span class="pill pill-purple">Alle Jahre 22–26</span>
+    </div>
+    <div class="exam-card-meta">
+      Zufällige Auswahl von <strong>${mixN} Fragen</strong> quer durch alle 5 Jahrgänge &amp; alle Themenblöcke.<br>
+      <span>⏱️ Richtzeit: ~${Math.round(mixN * 1.5)} Min.</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:4px">
+      <select class="sel-in" id="examMixCountSel" style="padding:6px 8px;font-size:12.5px">
+        <option value="30" ${prefs.mixCount===30?'selected':''}>30 Fr.</option>
+        <option value="60" ${prefs.mixCount===60?'selected':''}>60 Fr.</option>
+        <option value="100" ${prefs.mixCount===100?'selected':''}>100 Fr.</option>
+        <option value="120" ${prefs.mixCount===120?'selected':''}>120 Fr.</option>
+      </select>
+      <button class="btn btn-purple" style="flex:1" data-exam-start="mix">🎲 Mix starten</button>
+    </div>
+  </div>`;
+
+  const histHtml = examStore.history.length ? `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📊 Bisherige MC-Simulationen (${examStore.history.length})</div>
+        <button class="btn btn-sm" id="examClearHistoryBtn">🗑️ Verlauf leeren</button>
+      </div>
+      ${examStore.history.map(h => {
+        const dt = h.date ? new Date(h.date).toLocaleDateString("de-CH", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "";
+        return `<div class="exam-hist-row">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <strong>${esc(h.title)}</strong>
+            <span class="pill pill-muted">${esc(dt)}</span>
+            ${h.peekCnt ? `<span class="pill pill-purple">👁️ ${h.peekCnt}× nachgeschaut</span>` : ""}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <span class="pill pill-muted">⏱️ ${formatDuration(h.elapsedSec)}</span>
+            <span class="pill ${h.passed?'pill-green':'pill-red'}">${h.passed?'✅':'❌'} ${Number(h.pts).toFixed(1)} / ${h.maxPts} Pkt. (${h.pct}%)</span>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  ` : "";
+
+  return `
+    ${resumeHtml}
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">📝 MC-Simulationsmodus (Jahrgänge 2022–2026)</div>
+          <p style="font-size:12.5px;color:var(--muted)">
+            Simuliere eine komplette Jahres-MC unter realen Bedingungen: <strong>Keine sofortige Auflösung beim Kreuzen</strong> — Auswertung erst nach Abschluss (inkl. offizieller Kprim-Wertung 1,0 / 0,5 / 0 Pkt.). Wenn du eine Antwort unterwegs doch sofort wissen willst, gibt es bei jeder Frage den Button <em>«👁️ Lösung jetzt nachschauen»</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:14px;padding:10px 12px;border-radius:11px;background:var(--surface2);border:1px solid var(--border)">
+        <label class="toggle-lbl" title="Standardmässig nur Fragen mit echten MC-Optionen (A+/A-/Kprim) für automatische Punktewertung">
+          <input type="checkbox" id="examOnlyMcToggle" ${prefs.onlyMc?'checked':''}> Nur Fragen mit MC-Optionen (auto-bewertet)
+        </label>
+        <select class="sel-in" id="examOrderSel">
+          <option value="random" ${prefs.order==='random'?'selected':''}>Reihenfolge: 🔀 Gemischt (wie in der Prüfung)</option>
+          <option value="code" ${prefs.order==='code'?'selected':''}>Reihenfolge: 📋 Nach Themenblock (29 → 33)</option>
+        </select>
+        <select class="sel-in" id="examTimerSel">
+          <option value="stopwatch" ${prefs.timerMode==='stopwatch'?'selected':''}>⏱️ Stoppuhr (Zeit läuft mit, kein Limit)</option>
+          <option value="limit" ${prefs.timerMode==='limit'?'selected':''}>⏳ Real-Zeitlimit (1,5 Min. / Frage)</option>
+          <option value="none" ${prefs.timerMode==='none'?'selected':''}>🔕 Ohne Timer</option>
+        </select>
+      </div>
+
+      <div class="exam-grid">
+        ${yearCardsHtml}
+        ${mixCardHtml}
+      </div>
+    </div>
+    ${histHtml}
+  `;
+}
+
+function renderExamQuestionOptions(ex, q){
+  const hasOpts = Array.isArray(q.opts) && q.opts.length > 0;
+  const peeked = !!(ex.peeked && ex.peeked[q.id]);
+  const ans = ex.answers[q.id];
+
+  if(!hasOpts){
+    const txt = typeof ans === "string" ? ans : "";
+    return `
+      <div class="mc-instruction"><span>✍️ Freitext / Long-Menu (ohne MC-Optionen im Protokoll) — wird am Ende selbst bewertet</span></div>
+      <textarea class="note-ta" id="examFreeTa" data-exam-free="${esc(q.id)}" style="min-height:84px;margin-bottom:10px" placeholder="Tippe hier deine eigene Antwort ein (bleibt bis zum Abschluss verborgen)..." ${peeked?'readonly':''}>${esc(txt)}</textarea>
+    `;
+  }
+
+  // KPRIM
+  if(q.t === "Kprim" && Array.isArray(q.corr)){
+    const total = q.opts.length;
+    const obj = (ans && typeof ans === "object") ? ans : {};
+    let resBanner = "";
+    if(peeked){
+      const sc = scoreExamQuestion(ex, q);
+      const cls = sc.pts === 1 ? "res-ok" : (sc.pts === 0.5 ? "res-half" : "res-bad");
+      resBanner = `<div class="mc-result-banner ${cls}">
+        <span>👁️ Nachgeschaut · Kprim: ${sc.detail}</span>
+        <span>${sc.pts.toFixed(1)} Pkt.</span>
+      </div>`;
+    }
+
+    const rowsHtml = q.opts.map((opt, idx) => {
+      const userVal = obj[idx];
+      const trueVal = q.corr[idx];
+      let rowCls = "";
+      let plusCls = "";
+      let minusCls = "";
+      if(peeked){
+        if(userVal === undefined) rowCls = "kp-neutral";
+        else rowCls = (userVal === trueVal) ? "kp-ok" : "kp-bad";
+        if(userVal === true) plusCls = "sel-plus";
+        if(userVal === false) minusCls = "sel-minus";
+      } else {
+        if(userVal === true) plusCls = "sel-exam-plus";
+        if(userVal === false) minusCls = "sel-exam-minus";
+      }
+      const solHtml = peeked
+        ? `<span class="kp-sol-badge ${trueVal?'kp-sol-plus':'kp-sol-minus'}">${trueVal ? '✓ Richtig (+)' : '✕ Falsch (−)'}</span>`
+        : "";
+      return `<div class="kp-row ${rowCls}">
+        <div class="kp-left">
+          <span class="mc-opt-key">${LETTERS[idx] || (idx+1)}</span>
+          <span>${esc(opt)}</span>
+        </div>
+        <div class="kp-btns">
+          <button type="button" class="kp-btn ${plusCls}" data-exam-kp="${idx}:1" ${peeked?'disabled':''} title="Richtig (+)">+</button>
+          <button type="button" class="kp-btn ${minusCls}" data-exam-kp="${idx}:0" ${peeked?'disabled':''} title="Falsch (−)">−</button>
+          ${solHtml}
+        </div>
+      </div>`;
+    }).join("");
+
+    return `
+      <div class="mc-instruction">
+        <span>➕➖ Kprim · Wähle + (Richtig) oder − (Falsch) für alle ${total} Aussagen (4/4 = 1 Pkt. · 3/4 = 0,5 Pkt.)</span>
+        <span>${Object.keys(obj).length}/${total} gewählt</span>
+      </div>
+      ${resBanner}
+      <div class="mc-opts-list">${rowsHtml}</div>
+    `;
+  }
+
+  // A+ / A- SINGLE CHOICE
+  const isNeg = q.t === "A-";
+  let resBanner = "";
+  if(peeked){
+    const sc = scoreExamQuestion(ex, q);
+    resBanner = `<div class="mc-result-banner ${sc.pts===1?'res-ok':'res-bad'}">
+      <span>👁️ Nachgeschaut · ${sc.pts===1 ? '✅ Richtig gewählt!' : (typeof ans==='number' ? '❌ Falsch — richtig ist Option ' + (LETTERS[q.corr] || (q.corr+1)) : 'Antwort aufgedeckt — richtig ist Option ' + (LETTERS[q.corr] || (q.corr+1)))}</span>
+      <span>${sc.pts.toFixed(1)} Pkt.</span>
+    </div>`;
+  }
+
+  const optsHtml = q.opts.map((opt, idx) => {
+    let cls = "";
+    let mark = "";
+    if(peeked){
+      if(idx === q.corr){
+        cls = "is-correct";
+        mark = isNeg ? "✅ Gesuchte Falschaussage" : "✅ Richtig";
+      } else if(idx === ans){
+        cls = "is-wrong";
+        mark = "❌ Deine Wahl";
+      } else {
+        cls = "is-dim";
+      }
+    } else if(idx === ans){
+      cls = "is-exam-sel";
+      mark = "● Gewählt";
+    }
+    return `<button type="button" class="mc-opt-btn ${cls}" data-exam-pick="${idx}" ${peeked?'disabled':''}>
+      <span class="mc-opt-key">${LETTERS[idx] || (idx+1)}</span>
+      <span class="mc-opt-txt">${esc(opt)}</span>
+      ${mark ? `<span class="mc-opt-mark">${mark}</span>` : ""}
+    </button>`;
+  }).join("");
+
+  return `
+    <div class="mc-instruction">
+      <span>${isNeg ? '🚫 A- · Wähle die EINE FALSCHE Aussage' : '✅ A+ · Wähle die EINE RICHTIGE Antwort'}</span>
+      <span>${peeked ? 'Aufgedeckt' : 'Antwort bleibt bis Abgabe verborgen'}</span>
+    </div>
+    ${resBanner}
+    <div class="mc-opts-list">${optsHtml}</div>
+  `;
+}
+
+function renderExamActive(){
+  const ex = examStore.active;
+  const qid = ex.ids[ex.idx];
+  const q = Q_BY_ID.get(qid);
+  if(!q){ ex.idx = 0; return renderExamLobby(); }
+
+  const vl = VL_BY_ID.get(q.vlId);
+  const bm = BLOCK_META[q.b] || BLOCK_META.neuro;
+  const total = ex.ids.length;
+  const ansCnt = ex.ids.filter(id => { const item = Q_BY_ID.get(id); return item && isExamQuestionAnswered(ex, item); }).length;
+  const flagCnt = Object.keys(ex.flagged || {}).length;
+  const isFlag = !!(ex.flagged && ex.flagged[q.id]);
+  const isPeek = !!(ex.peeked && ex.peeked[q.id]);
+  const typePillCls = q.t === "A-" ? "pill-red" : (q.t === "Kprim" ? "pill-purple" : "pill-blue");
+
+  let timerHtml = "";
+  if(ex.timerMode === "limit"){
+    const rem = Math.max(0, ex.limitSec - (ex.elapsedSec || 0));
+    timerHtml = `<span class="exam-timer ${rem <= 300 ? 'warn' : ''}" id="examTimerDisplay">⏳ ${formatDuration(rem)}</span>`;
+  } else if(ex.timerMode === "stopwatch"){
+    timerHtml = `<span class="exam-timer" id="examTimerDisplay">⏱️ ${formatDuration(ex.elapsedSec || 0)}</span>`;
+  }
+
+  const navBoxesHtml = examNavOpen ? `
+    <div class="exam-nav-grid">
+      ${ex.ids.map((id, i) => {
+        const item = Q_BY_ID.get(id);
+        const answered = item && isExamQuestionAnswered(ex, item);
+        const flagged = !!(ex.flagged && ex.flagged[id]);
+        const peeked = !!(ex.peeked && ex.peeked[id]);
+        const cls = [
+          "exam-num",
+          answered ? "is-ans" : "",
+          i === ex.idx ? "is-cur" : "",
+          flagged ? "is-flag" : "",
+          peeked ? "is-peek" : ""
+        ].filter(Boolean).join(" ");
+        return `<button type="button" class="${cls}" data-exam-jump="${i}" title="Frage ${i+1}${answered?' (beantwortet)':''}${flagged?' (markiert)':''}${peeked?' (nachgeschaut)':''}">${i + 1}</button>`;
+      }).join("")}
+    </div>
+  ` : "";
+
+  const peekContentHtml = isPeek ? `
+    <div class="answer-section open" style="margin-top:12px">
+      ${renderDiffBoxHtml(q, false)}
+      <div class="ans-box">
+        <div class="box-lbl" style="color:var(--green)">
+          <span>✅ Prüfungsantwort (auf Knopfdruck aufgedeckt)</span>
+          <span style="display:inline-flex;flex-wrap:wrap;gap:5px">${renderSourcePill(q)}</span>
+        </div>
+        <div>${esc(q.a)}</div>
+      </div>
+      <div class="exp-box">
+        <div class="box-lbl" style="color:var(--primary)"><span>${getExpBoxTitle(q)}</span></div>
+        <div>${esc(q.e)}</div>
+        ${renderSourceLinksHtml(q)}
+      </div>
+    </div>
+  ` : "";
+
+  return `
+    <div class="exam-topbar">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <strong style="font-size:15px">📝 ${esc(ex.title)}</strong>
+        <span class="pill pill-blue">Frage ${ex.idx + 1} / ${total}</span>
+        <span class="pill pill-green">✓ Beantwortet: ${ansCnt} / ${total}</span>
+        ${flagCnt ? `<span class="pill pill-amber">🚩 ${flagCnt} markiert</span>` : ""}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px">
+        ${timerHtml}
+        <button class="btn btn-sm" id="examPauseLobbyBtn" title="Simulation pausieren und zur Übersicht zurückkehren">⏸️ Pausieren</button>
+        <button class="btn btn-sm btn-green" id="examSubmitBtn">🏁 Prüfung abgeben (${ansCnt}/${total})</button>
+      </div>
+    </div>
+
+    <div class="exam-nav-wrap">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)">
+          <strong>Fragen-Navigator</strong>
+          <span>🟦 Aktuell</span>
+          <span>🔹 Beantwortet</span>
+          <span>🟠 Markiert</span>
+          <span>🟣 Nachgeschaut</span>
+        </div>
+        <button class="btn btn-sm" id="examToggleNavBtn">${examNavOpen ? '▲ Zuklappen' : '▾ Navigator öffnen'}</button>
+      </div>
+      ${navBoxesHtml}
+    </div>
+
+    <div class="quiz-shell">
+      <div class="quiz-meta-top">
+        <div class="quiz-badges">
+          <span class="pill ${bm.pill}">${bm.icon} ${esc(q.s)}</span>
+          <span class="pill pill-amber">📅 ${esc(q.y)}</span>
+          <span class="pill ${typePillCls}">${esc(q.t)}</span>
+          ${isPeek ? `<span class="pill pill-purple">👁️ Lösung nachgeschaut</span>` : ""}
+          ${isFlag ? `<span class="pill pill-amber">🚩 Markiert</span>` : ""}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm ${isFlag?'btn-amber':''}" id="examFlagBtn" title="Frage zur späteren Prüfung markieren (Taste F)">${isFlag ? '🚩 Markiert' : '⚑ Markieren'}</button>
+        </div>
+      </div>
+
+      ${isPeek && vl ? `
+        <div class="vl-context-bar">
+          <div><strong>📚 Vorlesung:</strong> <span class="vl-code">${esc(q.vlId)}</span><strong>${esc(vl.t)}</strong></div>
+        </div>
+      ` : ""}
+
+      <div class="quiz-question">${esc(q.q)}</div>
+
+      ${renderExamQuestionOptions(ex, q)}
+
+      <div class="exam-peek-bar">
+        <span style="font-size:12px;color:var(--muted)">${isPeek ? 'Antwort für diese Frage wurde aufgedeckt (wird in der Auswertung vermerkt).' : 'Im Simulationsmodus werden Antworten erst nach Abgabe gezeigt.'}</span>
+        ${!isPeek ? `<button type="button" class="btn btn-sm" id="examPeekBtn">👁️ Lösung jetzt doch nachschauen</button>` : ""}
+      </div>
+
+      ${peekContentHtml}
+
+      <div class="quiz-nav">
+        <button class="btn" id="examPrevBtn" ${ex.idx === 0 ? 'disabled' : ''}>← Vorherige</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn" id="examNextUnansweredBtn" title="Zur nächsten noch unbeantworteten Frage springen">⏭️ Nächste offene</button>
+          ${ex.idx < total - 1
+            ? `<button class="btn btn-primary" id="examNextBtn">Nächste →</button>`
+            : `<button class="btn btn-green" id="examSubmitBottomBtn">🏁 Prüfung abgeben &amp; auswerten</button>`}
+        </div>
+      </div>
+
+      <div class="kbd-hint">
+        <span>Tastenkürzel:</span>
+        <span><kbd>A</kbd>–<kbd>E</kbd> Option wählen (ohne Auflösung)</span>
+        <span><kbd>←</kbd> / <kbd>→</kbd> Vor/Zurück</span>
+        <span><kbd>F</kbd> Markieren</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderExamResults(){
+  const ex = examStore.active;
+  const sum = computeExamSummary(ex);
+  const scoreCol = sum.passed ? "var(--green)" : "var(--red)";
+
+  const weakIds = ex.ids.filter(id => {
+    const q = Q_BY_ID.get(id);
+    if(!q) return false;
+    return scoreExamQuestion(ex, q).pts < 1;
+  });
+
+  const blkBoxesHtml = ["neuro","per","repro","pharma","ph"].map(bk => {
+    const b = sum.byBlk[bk];
+    if(!b || b.count === 0) return "";
+    const meta = BLOCK_META[bk];
+    const bpct = b.max > 0 ? Math.round((b.pts / b.max) * 100) : 0;
+    return `<div class="exam-blk-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px">
+        <strong>${meta.icon} ${esc(meta.short)}</strong>
+        <span class="pill ${bpct>=60?'pill-green':'pill-red'}">${bpct}%</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">${b.pts.toFixed(1)} / ${b.max} Pkt. (${b.count} Fragen)</div>
+      <div class="bar"><div style="width:${bpct}%;background:${meta.color}"></div></div>
+    </div>`;
+  }).join("");
+
+  const reviewChips = [
+    {id:"all", lbl:`Alle (${ex.ids.length})`},
+    {id:"wrong", lbl:`❌ Falsch / Offen (${sum.badCnt + sum.emptyCnt})`},
+    {id:"half", lbl:`🟡 Kprim 0,5 Pkt. (${sum.halfCnt})`},
+    {id:"ok", lbl:`✅ Richtig 1 Pkt. (${sum.okCnt})`},
+    {id:"flagged", lbl:`🚩 Markiert (${Object.keys(ex.flagged||{}).length})`},
+    {id:"peeked", lbl:`👁️ Nachgeschaut (${sum.peekCnt})`},
+    {id:"diff", lbl:`⚠️ MC ≠ Anki (${ex.ids.filter(id => Q_BY_ID.get(id) && Q_BY_ID.get(id).diff).length})`}
+  ];
+
+  const revItemsHtml = ex.ids.map((qid, i) => {
+    const q = Q_BY_ID.get(qid);
+    if(!q) return "";
+    const sc = scoreExamQuestion(ex, q);
+    const isFlag = !!(ex.flagged && ex.flagged[qid]);
+    const isPeek = !!(ex.peeked && ex.peeked[qid]);
+
+    if(examReviewFilter === "wrong" && sc.pts > 0) return "";
+    if(examReviewFilter === "half" && sc.pts !== 0.5) return "";
+    if(examReviewFilter === "ok" && sc.pts !== 1) return "";
+    if(examReviewFilter === "flagged" && !isFlag) return "";
+    if(examReviewFilter === "peeked" && !isPeek) return "";
+    if(examReviewFilter === "diff" && !q.diff) return "";
+
+    const vl = VL_BY_ID.get(q.vlId);
+    const bm = BLOCK_META[q.b] || BLOCK_META.neuro;
+    const revCls = sc.pts === 1 ? "rev-ok" : (sc.pts === 0.5 ? "rev-half" : "rev-bad");
+    const ptsPill = sc.state === "ungraded"
+      ? `<span class="pill pill-amber">✍️ Selbst bewerten</span>`
+      : `<span class="pill ${sc.pts===1?'pill-green':(sc.pts===0.5?'pill-amber':'pill-red')}">${sc.pts.toFixed(1)} / 1.0 Pkt. · ${esc(sc.detail)}</span>`;
+
+    let optsReviewHtml = "";
+    const ans = ex.answers[qid];
+    if(Array.isArray(q.opts) && q.opts.length){
+      if(q.t === "Kprim" && Array.isArray(q.corr)){
+        const obj = (ans && typeof ans === "object") ? ans : {};
+        optsReviewHtml = `<div class="mini-opts" style="margin:8px 0">` + q.opts.map((opt, idx) => {
+          const uv = obj[idx], tv = q.corr[idx];
+          const ok = uv === tv;
+          const uTxt = uv === true ? "+" : (uv === false ? "−" : "leer");
+          const tTxt = tv ? "+" : "−";
+          return `<div class="mini-opt ${ok?'mo-ok':'mo-no'}" style="${!ok ? 'background:var(--red-soft);border-color:rgba(220,38,38,.35);opacity:1' : ''}">
+            <span style="white-space:nowrap">${ok?'✅':'❌'} Du: <strong>${uTxt}</strong> · Lösung: <strong>${tTxt}</strong></span>
+            <span><strong>${LETTERS[idx]}.</strong> ${esc(opt)}</span>
+          </div>`;
+        }).join("") + `</div>`;
+      } else {
+        optsReviewHtml = `<div class="mini-opts" style="margin:8px 0">` + q.opts.map((opt, idx) => {
+          const isCorr = idx === q.corr;
+          const isPicked = idx === ans;
+          let stStyle = "";
+          let ico = "○";
+          if(isCorr){ ico = "✅"; }
+          else if(isPicked){ ico = "❌"; stStyle = "background:var(--red-soft);border-color:rgba(220,38,38,.4);opacity:1;font-weight:700"; }
+          return `<div class="mini-opt ${isCorr?'mo-ok':'mo-no'}" style="${stStyle}">
+            <span>${ico}</span>
+            <span><strong>${LETTERS[idx]}.</strong> ${esc(opt)}${isPicked && !isCorr ? ' <em>(deine Wahl)</em>' : ''}${isPicked && isCorr ? ' <em>(deine Wahl ✓)</em>' : ''}</span>
+          </div>`;
+        }).join("") + `</div>`;
+      }
+    } else {
+      const txt = typeof ans === "string" && ans.trim() ? ans : "(keine Eingabe)";
+      const sg = ex.selfGrades && ex.selfGrades[qid];
+      optsReviewHtml = `
+        <div style="padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:12.8px;margin:8px 0">
+          <strong>Deine Eingabe:</strong> ${esc(txt)}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+            <button type="button" class="btn btn-sm ${sg===1?'btn-green':''}" data-exam-selfgrade="${esc(qid)}|1">✅ Als richtig werten (1 Pkt.)</button>
+            <button type="button" class="btn btn-sm ${sg===0?'btn-red':''}" data-exam-selfgrade="${esc(qid)}|0">❌ Als falsch werten (0 Pkt.)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const noteTxt = getNoteText(qid);
+    return `<div class="exam-rev-item ${revCls}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
+          <span class="pill pill-muted">#${i + 1}</span>
+          <span class="pill ${bm.pill}">${bm.icon} ${esc(q.s)}</span>
+          <span class="pill pill-amber">📅 ${esc(q.y)}</span>
+          <span class="pill pill-blue">${esc(q.t)}</span>
+          ${ptsPill}
+          ${isFlag ? `<span class="pill pill-amber">🚩 Markiert</span>` : ""}
+          ${isPeek ? `<span class="pill pill-purple">👁️ Nachgeschaut</span>` : ""}
+          ${q.diff ? renderSourceBadge(q) : ""}
+        </div>
+        <button class="btn btn-sm" data-open-in-quiz="${esc(qid)}">🎯 Im Quiz öffnen</button>
+      </div>
+      ${vl ? `<div style="font-size:11.5px;color:var(--muted);margin-top:5px"><span class="vl-code">${esc(vl.id)}</span>${esc(vl.t)}</div>` : ""}
+      <div style="font-size:14.2px;font-weight:800;margin:6px 0">${esc(q.q)}</div>
+      ${optsReviewHtml}
+      ${renderDiffBoxHtml(q, true)}
+      <div class="ans-box" style="padding:9px 12px;font-size:13px;margin-top:6px">
+        <div class="box-lbl" style="color:var(--green)"><span>✅ Prüfungsantwort</span><span>${renderSourcePill(q)}</span></div>
+        <div>${esc(q.a)}</div>
+      </div>
+      <div class="exp-box" style="padding:9px 12px;font-size:12.5px;margin-top:6px">
+        <strong>${getExpBoxTitle(q)}:</strong> ${esc(q.e)}
+        ${renderSourceLinksHtml(q)}
+      </div>
+      <div style="margin-top:7px">
+        <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:3px">📝 Eigene Notiz:</div>
+        <textarea class="note-ta" style="min-height:50px;font-size:12.5px" data-note-qid="${esc(qid)}" placeholder="Eselsbrücke oder Fehlerursache notieren...">${esc(noteTxt)}</textarea>
+      </div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="card">
+      <div class="exam-score-hero">
+        <div style="font-size:40px">${sum.passed ? '🏆' : '📚'}</div>
+        <h2 style="font-size:21px;font-weight:900;margin-top:4px">${esc(ex.title)} — Auswertung</h2>
+        <div class="exam-score-big" style="color:${scoreCol}">${sum.pts.toFixed(1)} / ${sum.maxPts} Pkt. (${sum.pct}%)</div>
+        <div style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px">
+          <span class="pill ${sum.passed?'pill-green':'pill-red'}">${sum.passed ? '✅ Bestanden (≥ 60 % Richtwert)' : '❌ Unter 60 % Richtwert'}</span>
+          <span class="pill pill-green">🟢 1,0 Pkt.: ${sum.okCnt}</span>
+          <span class="pill pill-amber">🟡 0,5 Pkt. (Kprim): ${sum.halfCnt}</span>
+          <span class="pill pill-red">🔴 0 Pkt.: ${sum.badCnt + sum.emptyCnt}</span>
+          ${sum.ungradedCnt ? `<span class="pill pill-amber">✍️ ${sum.ungradedCnt} Freitext offen</span>` : ""}
+          ${sum.peekCnt ? `<span class="pill pill-purple">👁️ ${sum.peekCnt}× nachgeschaut</span>` : ""}
+          <span class="pill pill-muted">⏱️ Zeit: ${formatDuration(ex.elapsedSec)}</span>
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+          ${weakIds.length ? `<button class="btn btn-amber" id="examRetryWeakBtn">🔁 ${weakIds.length} falsche/halbe Fragen neu simulieren</button>` : ""}
+          <button class="btn btn-green" id="examSyncMainBtn" ${ex.syncedToMain?'disabled':''}>${ex.syncedToMain ? '✓ In Lernstand übernommen' : '💾 Ergebnis in Haupt-Lernstand übernehmen'}</button>
+          <button class="btn btn-primary" id="examRestartSameBtn">🔄 Gleiche MC neu starten</button>
+          <button class="btn" id="examBackLobbyBtn">← Zur Prüfungsauswahl</button>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:800;margin-bottom:4px">Ergebnis nach Themenblock:</div>
+      <div class="exam-blk-grid">${blkBoxesHtml}</div>
+
+      <div class="card-head" style="margin-top:10px;margin-bottom:6px">
+        <div class="card-title">🔍 Komplettes Fragen-Review (${ex.ids.length} Fragen)</div>
+      </div>
+      <div class="chip-row" style="margin-top:0;margin-bottom:12px">
+        ${reviewChips.map(c => `<button class="chip ${examReviewFilter===c.id?'active':''}" data-exam-rev-chip="${c.id}">${c.lbl}</button>`).join("")}
+      </div>
+      <div>${revItemsHtml || '<p style="text-align:center;color:var(--muted);padding:20px">Keine Fragen in dieser Filteransicht.</p>'}</div>
+    </div>
+  `;
+}
+
+function renderExamTab(){
+  const root = document.getElementById("examRoot");
+  if(!root) return;
+  const ex = examStore.active;
+  if(!ex || (!ex.done && ex.paused)){
+    stopExamTimer();
+    root.innerHTML = renderExamLobby();
+  } else if(ex.done){
+    stopExamTimer();
+    root.innerHTML = renderExamResults();
+  } else {
+    root.innerHTML = renderExamActive();
+    startExamTimerIfNeeded();
+  }
+}
+
 function switchTab(tabId){
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
-  if(tabId === "vls") renderAllVlsTab();
+  if(tabId !== "exam") stopExamTimer();
+  if(tabId === "exam") renderExamTab();
+  else if(tabId === "vls") renderAllVlsTab();
   else if(tabId === "focus") renderFocusTab();
   else if(tabId === "list") renderListTab();
   else if(tabId === "quiz") renderQuiz();
@@ -1878,6 +2736,7 @@ function renderAll(){
   if(act === "quiz") renderQuiz();
   else if(act === "vls") renderAllVlsTab();
   else if(act === "focus") renderFocusTab();
+  else if(act === "exam") renderExamTab();
   else if(act === "list") renderListTab();
 }
 
@@ -1950,6 +2809,238 @@ document.addEventListener("click", function(e){
       rebuildDeck();
       switchTab("quiz");
     }
+    return;
+  }
+
+
+  // --- TAB 2 MC-SIMULATIONSMODUS HANDLERS ---
+  const examStartBtn = e.target.closest("[data-exam-start]");
+  if(examStartBtn){
+    const mode = examStartBtn.dataset.examStart;
+    if(examStore.active && !examStore.active.done){
+      if(!confirm("Es läuft noch eine pausierte Simulation. Neu starten und die alte verwerfen?")) return;
+    }
+    startExamSimulation(mode, null, null);
+    return;
+  }
+
+  if(e.target.closest("#examResumeBtn")){
+    if(examStore.active && !examStore.active.done){
+      examStore.active.paused = false;
+      saveExamStore();
+      renderExamTab();
+    }
+    return;
+  }
+
+  if(e.target.closest("#examFinishNowFromLobbyBtn")){
+    if(examStore.active && !examStore.active.done){
+      if(!confirm("Pausierte Simulation jetzt abgeben und auswerten?")) return;
+      finishExamSimulation(false);
+    }
+    return;
+  }
+
+  if(e.target.closest("#examDiscardBtn")){
+    if(!confirm("Laufende MC-Simulation wirklich verwerfen?")) return;
+    stopExamTimer();
+    examStore.active = null;
+    saveExamStore();
+    renderExamTab();
+    return;
+  }
+
+  if(e.target.closest("#examClearHistoryBtn")){
+    if(!confirm("Bisherigen Simulationsverlauf löschen?")) return;
+    examStore.history = [];
+    saveExamStore();
+    renderExamTab();
+    return;
+  }
+
+  if(e.target.closest("#examPauseLobbyBtn")){
+    if(examStore.active && !examStore.active.done){
+      stopExamTimer();
+      examStore.active.paused = true;
+      saveExamStore();
+      renderExamTab();
+      showToast("⏸️ Simulation pausiert — du kannst sie jederzeit fortsetzen.");
+    }
+    return;
+  }
+
+  if(e.target.closest("#examToggleNavBtn")){
+    examNavOpen = !examNavOpen;
+    renderExamTab();
+    return;
+  }
+
+  const examJump = e.target.closest("[data-exam-jump]");
+  if(examJump && examStore.active && !examStore.active.done){
+    examStore.active.idx = Number(examJump.dataset.examJump);
+    saveExamStore();
+    renderExamTab();
+    return;
+  }
+
+  const examPick = e.target.closest("[data-exam-pick]");
+  if(examPick && examStore.active && !examStore.active.done){
+    const ex = examStore.active;
+    const qid = ex.ids[ex.idx];
+    if(!ex.peeked[qid]){
+      ex.answers[qid] = Number(examPick.dataset.examPick);
+      saveExamStore();
+      renderExamTab();
+    }
+    return;
+  }
+
+  const examKp = e.target.closest("[data-exam-kp]");
+  if(examKp && examStore.active && !examStore.active.done){
+    const ex = examStore.active;
+    const qid = ex.ids[ex.idx];
+    if(!ex.peeked[qid]){
+      const [idxStr, valStr] = examKp.dataset.examKp.split(":");
+      const idx = Number(idxStr), val = valStr === "1";
+      if(!ex.answers[qid] || typeof ex.answers[qid] !== "object") ex.answers[qid] = {};
+      if(ex.answers[qid][idx] === val) delete ex.answers[qid][idx];
+      else ex.answers[qid][idx] = val;
+      saveExamStore();
+      renderExamTab();
+    }
+    return;
+  }
+
+  if(e.target.closest("#examFlagBtn") && examStore.active && !examStore.active.done){
+    const ex = examStore.active;
+    const qid = ex.ids[ex.idx];
+    if(ex.flagged[qid]) delete ex.flagged[qid];
+    else ex.flagged[qid] = true;
+    saveExamStore();
+    renderExamTab();
+    return;
+  }
+
+  if(e.target.closest("#examPeekBtn") && examStore.active && !examStore.active.done){
+    const ex = examStore.active;
+    const qid = ex.ids[ex.idx];
+    ex.peeked[qid] = true;
+    saveExamStore();
+    renderExamTab();
+    return;
+  }
+
+  if(e.target.closest("#examPrevBtn") && examStore.active && !examStore.active.done){
+    if(examStore.active.idx > 0){
+      examStore.active.idx--;
+      saveExamStore();
+      renderExamTab();
+    }
+    return;
+  }
+
+  if(e.target.closest("#examNextBtn") && examStore.active && !examStore.active.done){
+    if(examStore.active.idx < examStore.active.ids.length - 1){
+      examStore.active.idx++;
+      saveExamStore();
+      renderExamTab();
+    }
+    return;
+  }
+
+  if(e.target.closest("#examNextUnansweredBtn") && examStore.active && !examStore.active.done){
+    const ex = examStore.active;
+    const n = ex.ids.length;
+    let found = -1;
+    for(let off = 1; off <= n; off++){
+      const i = (ex.idx + off) % n;
+      const q = Q_BY_ID.get(ex.ids[i]);
+      if(q && !isExamQuestionAnswered(ex, q)){ found = i; break; }
+    }
+    if(found >= 0){
+      ex.idx = found;
+      saveExamStore();
+      renderExamTab();
+    } else {
+      showToast("✅ Alle Fragen sind bereits beantwortet — bereit zum Abgeben!");
+    }
+    return;
+  }
+
+  if((e.target.closest("#examSubmitBtn") || e.target.closest("#examSubmitBottomBtn")) && examStore.active && !examStore.active.done){
+    const ex = examStore.active;
+    const openCnt = ex.ids.filter(id => { const q = Q_BY_ID.get(id); return q && !isExamQuestionAnswered(ex, q); }).length;
+    const msg = openCnt > 0
+      ? `Prüfung jetzt abgeben und auswerten?\n(${openCnt} Frage${openCnt===1?' ist':'n sind'} noch nicht vollständig beantwortet.)`
+      : "Alle Fragen sind beantwortet! Prüfung jetzt abgeben und auswerten?";
+    if(!confirm(msg)) return;
+    finishExamSimulation(false);
+    return;
+  }
+
+  const revChip = e.target.closest("[data-exam-rev-chip]");
+  if(revChip){
+    examReviewFilter = revChip.dataset.examRevChip;
+    renderExamTab();
+    return;
+  }
+
+  const sgBtn = e.target.closest("[data-exam-selfgrade]");
+  if(sgBtn && examStore.active && examStore.active.done){
+    const [qid, vStr] = sgBtn.dataset.examSelfgrade.split("|");
+    if(!examStore.active.selfGrades) examStore.active.selfGrades = {};
+    examStore.active.selfGrades[qid] = Number(vStr);
+    if(examStore.history.length && examStore.history[0].date === examStore.active.finishedAt){
+      const sum = computeExamSummary(examStore.active);
+      examStore.history[0].pts = sum.pts;
+      examStore.history[0].pct = sum.pct;
+      examStore.history[0].passed = sum.passed;
+    }
+    saveExamStore();
+    renderExamTab();
+    return;
+  }
+
+  if(e.target.closest("#examRetryWeakBtn") && examStore.active && examStore.active.done){
+    const ex = examStore.active;
+    const weak = ex.ids.filter(id => { const q = Q_BY_ID.get(id); return q && scoreExamQuestion(ex, q).pts < 1; });
+    if(weak.length){
+      startExamSimulation(ex.mode, weak, `${ex.title} (Wiederholung: ${weak.length} Fragen)`);
+    }
+    return;
+  }
+
+  if(e.target.closest("#examSyncMainBtn") && examStore.active && examStore.active.done){
+    const ex = examStore.active;
+    if(ex.syncedToMain) return;
+    let cnt = 0;
+    for(const qid of ex.ids){
+      const q = Q_BY_ID.get(qid);
+      if(!q) continue;
+      const sc = scoreExamQuestion(ex, q);
+      if(sc.state === "empty" || sc.state === "ungraded") continue;
+      state.status[qid] = sc.pts === 1 ? "known" : (sc.pts === 0.5 ? "unsure" : "again");
+      cnt++;
+    }
+    ex.syncedToMain = true;
+    saveState();
+    saveExamStore();
+    renderKPIs();
+    renderExamTab();
+    showToast(`💾 ${cnt} Ergebnisse in deinen Haupt-Lernstand übernommen!`);
+    return;
+  }
+
+  if(e.target.closest("#examRestartSameBtn") && examStore.active){
+    startExamSimulation(examStore.active.mode, null, null);
+    return;
+  }
+
+  if(e.target.closest("#examBackLobbyBtn")){
+    stopExamTimer();
+    examStore.active = null;
+    saveExamStore();
+    renderExamTab();
     return;
   }
 
@@ -2273,6 +3364,33 @@ document.addEventListener("click", function(e){
   }
 });
 
+
+// Exam lobby settings & free-text autosave
+document.addEventListener("change", function(e){
+  if(!e.target) return;
+  if(e.target.id === "examOnlyMcToggle"){
+    examStore.prefs.onlyMc = e.target.checked;
+    saveExamStore(); renderExamTab();
+  } else if(e.target.id === "examOrderSel"){
+    examStore.prefs.order = e.target.value;
+    saveExamStore();
+  } else if(e.target.id === "examTimerSel"){
+    examStore.prefs.timerMode = e.target.value;
+    saveExamStore();
+  } else if(e.target.id === "examMixCountSel"){
+    examStore.prefs.mixCount = Number(e.target.value) || 60;
+    saveExamStore(); renderExamTab();
+  }
+});
+
+document.addEventListener("input", function(e){
+  if(e.target && e.target.dataset && e.target.dataset.examFree && examStore.active && !examStore.active.done){
+    const qid = e.target.dataset.examFree;
+    examStore.active.answers[qid] = e.target.value;
+    saveExamStore();
+  }
+});
+
 // Auto-save notes on typing anywhere
 document.addEventListener("input", function(e){
   if(e.target && e.target.dataset && e.target.dataset.noteQid){
@@ -2439,8 +3557,39 @@ document.getElementById("resetEverythingBtn").addEventListener("click", () => {
 document.addEventListener("keydown", function(e){
   const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
   if(tag === "input" || tag === "textarea" || tag === "select") return;
-  if(!document.getElementById("tab-quiz").classList.contains("active")) return;
   if(document.getElementById("modalBg").classList.contains("open")) return;
+
+  // Exam Simulation keyboard shortcuts (NO auto-reveal!)
+  if(document.getElementById("tab-exam").classList.contains("active")){
+    const ex = examStore.active;
+    if(!ex || ex.done || ex.paused) return;
+    const q = Q_BY_ID.get(ex.ids[ex.idx]);
+    if(!q) return;
+    if(e.key === "ArrowRight"){
+      if(ex.idx < ex.ids.length - 1){ ex.idx++; saveExamStore(); renderExamTab(); }
+      return;
+    }
+    if(e.key === "ArrowLeft"){
+      if(ex.idx > 0){ ex.idx--; saveExamStore(); renderExamTab(); }
+      return;
+    }
+    if(e.key.toLowerCase() === "f"){
+      if(ex.flagged[q.id]) delete ex.flagged[q.id]; else ex.flagged[q.id] = true;
+      saveExamStore(); renderExamTab();
+      return;
+    }
+    if(!ex.peeked[q.id] && q.opts && q.t !== "Kprim"){
+      const idx = LETTERS.indexOf(e.key.toUpperCase());
+      if(idx >= 0 && idx < q.opts.length){
+        e.preventDefault();
+        ex.answers[q.id] = idx;
+        saveExamStore(); renderExamTab();
+      }
+    }
+    return;
+  }
+
+  if(!document.getElementById("tab-quiz").classList.contains("active")) return;
 
   const q = getCurrentQuestion();
   if(e.code === "Space"){
